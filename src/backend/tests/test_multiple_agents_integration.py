@@ -20,6 +20,8 @@ from semantic_kernel import Kernel
 
 # Import agent types to test
 from kernel_agents.hr_agent import HrAgent
+from kernel_agents.solution_generator_agent import SolutionGeneratorAgent
+
 from kernel_agents.human_agent import HumanAgent
 from kernel_agents.marketing_agent import MarketingAgent
 from kernel_agents.procurement_agent import ProcurementAgent
@@ -120,12 +122,8 @@ async def test_azure_project_client_connection():
 @pytest.mark.parametrize(
     "agent_type,expected_agent_class", 
     [
-        (AgentType.HR, HrAgent),
-        (AgentType.HUMAN, HumanAgent),
-        (AgentType.MARKETING, MarketingAgent),
-        (AgentType.PROCUREMENT, ProcurementAgent),
-        (AgentType.TECH_SUPPORT, TechSupportAgent),
-    ]
+        (AgentType.SOLUTION_GENERATOR, SolutionGeneratorAgent),
+        (AgentType.HUMAN, HumanAgent)    ]
 )
 @pytest.mark.asyncio
 async def test_create_real_agent(agent_type, expected_agent_class, ai_project_client):
@@ -174,11 +172,7 @@ async def test_create_real_agent(agent_type, expected_agent_class, ai_project_cl
 @pytest.mark.parametrize(
     "agent_type", 
     [
-        AgentType.HR,
         AgentType.HUMAN, 
-        AgentType.MARKETING,
-        AgentType.PROCUREMENT,
-        AgentType.TECH_SUPPORT,
     ]
 )
 @pytest.mark.asyncio
@@ -242,11 +236,7 @@ async def test_agent_loads_tools_from_json(agent_type, ai_project_client):
 @pytest.mark.parametrize(
     "agent_type", 
     [
-        AgentType.HR,
         AgentType.HUMAN,
-        AgentType.MARKETING,
-        AgentType.PROCUREMENT,
-        AgentType.TECH_SUPPORT,
     ]
 )
 @pytest.mark.asyncio
@@ -277,11 +267,7 @@ async def test_agent_has_system_message(agent_type, ai_project_client):
     
     # Check that the system message is domain-specific
     domain_terms = {
-        AgentType.HR: ["hr", "human resource", "onboarding", "employee"],
         AgentType.HUMAN: ["human", "user", "feedback", "conversation"],
-        AgentType.MARKETING: ["marketing", "campaign", "market", "advertising"],
-        AgentType.PROCUREMENT: ["procurement", "purchasing", "vendor", "supplier"],
-        AgentType.TECH_SUPPORT: ["tech", "support", "technical", "IT"]
     }
     
     # Check that at least one domain-specific term is in the system message

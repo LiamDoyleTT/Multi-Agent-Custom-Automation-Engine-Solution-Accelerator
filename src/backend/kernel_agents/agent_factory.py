@@ -11,15 +11,11 @@ from azure.ai.agents.models import (ResponseFormatJsonSchema,
 from context.cosmos_memory_kernel import CosmosMemoryContext
 from kernel_agents.agent_base import BaseAgent
 from kernel_agents.generic_agent import GenericAgent
+from kernel_agents.solution_generator_agent import SolutionGeneratorAgent
 from kernel_agents.group_chat_manager import GroupChatManager
 # Import all specialized agent implementations
-from kernel_agents.hr_agent import HrAgent
 from kernel_agents.human_agent import HumanAgent
-from kernel_agents.marketing_agent import MarketingAgent
 from kernel_agents.planner_agent import PlannerAgent  # Add PlannerAgent import
-from kernel_agents.procurement_agent import ProcurementAgent
-from kernel_agents.product_agent import ProductAgent
-from kernel_agents.tech_support_agent import TechSupportAgent
 from models.messages_kernel import AgentType, PlannerResponsePlan
 # pylint:disable=E0611
 from semantic_kernel.agents.azure_ai.azure_ai_agent import AzureAIAgent
@@ -32,40 +28,28 @@ class AgentFactory:
 
     # Mapping of agent types to their implementation classes
     _agent_classes: Dict[AgentType, Type[BaseAgent]] = {
-        AgentType.HR: HrAgent,
-        AgentType.MARKETING: MarketingAgent,
-        AgentType.PRODUCT: ProductAgent,
-        AgentType.PROCUREMENT: ProcurementAgent,
-        AgentType.TECH_SUPPORT: TechSupportAgent,
-        AgentType.GENERIC: GenericAgent,
         AgentType.HUMAN: HumanAgent,
+        AgentType.GENERIC: GenericAgent,
         AgentType.PLANNER: PlannerAgent,
         AgentType.GROUP_CHAT_MANAGER: GroupChatManager,  # Add GroupChatManager
+        AgentType.SOLUTION_GENERATOR: SolutionGeneratorAgent
     }
 
     # Mapping of agent types to their string identifiers (for automatic tool loading)
     _agent_type_strings: Dict[AgentType, str] = {
-        AgentType.HR: AgentType.HR.value,
-        AgentType.MARKETING: AgentType.MARKETING.value,
-        AgentType.PRODUCT: AgentType.PRODUCT.value,
-        AgentType.PROCUREMENT: AgentType.PROCUREMENT.value,
-        AgentType.TECH_SUPPORT: AgentType.TECH_SUPPORT.value,
-        AgentType.GENERIC: AgentType.GENERIC.value,
         AgentType.HUMAN: AgentType.HUMAN.value,
+        AgentType.GENERIC: AgentType.GENERIC.value,
         AgentType.PLANNER: AgentType.PLANNER.value,
+        AgentType.SOLUTION_GENERATOR: AgentType.SOLUTION_GENERATOR.value,
         AgentType.GROUP_CHAT_MANAGER: AgentType.GROUP_CHAT_MANAGER.value,
     }
 
     # System messages for each agent type
     _agent_system_messages: Dict[AgentType, str] = {
-        AgentType.HR: HrAgent.default_system_message(),
-        AgentType.MARKETING: MarketingAgent.default_system_message(),
-        AgentType.PRODUCT: ProductAgent.default_system_message(),
-        AgentType.PROCUREMENT: ProcurementAgent.default_system_message(),
-        AgentType.TECH_SUPPORT: TechSupportAgent.default_system_message(),
-        AgentType.GENERIC: GenericAgent.default_system_message(),
         AgentType.HUMAN: HumanAgent.default_system_message(),
         AgentType.PLANNER: PlannerAgent.default_system_message(),
+        AgentType.GENERIC: GenericAgent.default_system_message(),
+        AgentType.SOLUTION_GENERATOR: SolutionGeneratorAgent.default_system_message(),
         AgentType.GROUP_CHAT_MANAGER: GroupChatManager.default_system_message(),
     }
 

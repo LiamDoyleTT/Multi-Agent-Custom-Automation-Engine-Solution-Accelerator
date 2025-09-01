@@ -39,7 +39,7 @@ def test_plan_with_steps_update_counts():
     step2 = Step(
         plan_id=str(uuid.uuid4()),
         action="Approve document",
-        agent=BAgentType.HR,
+        agent=BAgentType.SOLUTION_GENERATOR,
         status=StepStatus.failed,
         session_id=str(uuid.uuid4()),
         user_id=str(uuid.uuid4()),

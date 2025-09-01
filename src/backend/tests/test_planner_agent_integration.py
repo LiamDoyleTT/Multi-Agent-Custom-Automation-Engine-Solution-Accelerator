@@ -214,8 +214,7 @@ class PlannerAgentIntegrationTest(unittest.TestCase):
             session_id=self.session_id,
             user_id=self.user_id,
             memory_store=memory_store,
-            available_agents=["HumanAgent", "HrAgent", "MarketingAgent", "ProductAgent", 
-                             "ProcurementAgent", "TechSupportAgent", "GenericAgent"],
+            available_agents=["HumanAgent", "SolutionGeneratorAgent", "GenericAgent"],
             agent_tools_list=tool_list
         )
         

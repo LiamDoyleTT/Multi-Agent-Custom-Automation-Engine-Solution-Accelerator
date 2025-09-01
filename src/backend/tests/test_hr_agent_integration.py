@@ -93,7 +93,7 @@ async def test_create_hr_agent():
     
     # Create a real agent using the AgentFactory
     agent = await AgentFactory.create_agent(
-        agent_type=AgentType.HR,
+        agent_type=AgentType.SOLUTION_GENERATOR,
         session_id=TEST_SESSION_ID,
         user_id=TEST_USER_ID
     )
@@ -132,7 +132,7 @@ async def test_hr_agent_loads_tools_from_json():
     
     # Create an HR agent
     agent = await AgentFactory.create_agent(
-        agent_type=AgentType.HR,
+        agent_type=AgentType.SOLUTION_GENERATOR,
         session_id=TEST_SESSION_ID,
         user_id=TEST_USER_ID
     )
@@ -140,9 +140,9 @@ async def test_hr_agent_loads_tools_from_json():
     # Check that tools were loaded
     assert hasattr(agent, '_tools'), "HR agent does not have tools"
     assert len(agent._tools) > 0, "HR agent has no tools loaded"
-    
-    # Find the tools JSON file for HR
-    agent_type_str = AgentFactory._agent_type_strings.get(AgentType.HR, "hr")
+
+    # Find the tools JSON file for Solution Generator
+    agent_type_str = AgentFactory._agent_type_strings.get(AgentType.SOLUTION_GENERATOR, "hr")
     tools_file = find_tools_json_file(agent_type_str)
     
     if tools_file:
@@ -199,7 +199,7 @@ async def test_hr_agent_has_system_message():
     
     # Create an HR agent
     agent = await AgentFactory.create_agent(
-        agent_type=AgentType.HR,
+        agent_type=AgentType.SOLUTION_GENERATOR,
         session_id=TEST_SESSION_ID,
         user_id=TEST_USER_ID
     )
@@ -233,7 +233,7 @@ async def test_hr_agent_tools_existence():
     
     # Create an HR agent
     agent = await AgentFactory.create_agent(
-        agent_type=AgentType.HR,
+        agent_type=AgentType.SOLUTION_GENERATOR,
         session_id=TEST_SESSION_ID,
         user_id=TEST_USER_ID
     )
@@ -289,7 +289,7 @@ async def test_hr_agent_direct_tool_execution():
     
     # Create an HR agent
     agent = await AgentFactory.create_agent(
-        agent_type=AgentType.HR,
+        agent_type=AgentType.SOLUTION_GENERATOR,
         session_id=TEST_SESSION_ID,
         user_id=TEST_USER_ID
     )
@@ -360,7 +360,7 @@ async def test_hr_agent_function_calling():
     
     # Create an HR agent
     agent = await AgentFactory.create_agent(
-        agent_type=AgentType.HR,
+        agent_type=AgentType.SOLUTION_GENERATOR,
         session_id=TEST_SESSION_ID,
         user_id=TEST_USER_ID
     )

@@ -126,10 +126,8 @@ class AgentIntegrationTest(unittest.TestCase):
         
         # Check that all expected agent types are created
         expected_types = [
-            AgentType.HR, AgentType.MARKETING, AgentType.PRODUCT,
-            AgentType.PROCUREMENT, AgentType.TECH_SUPPORT,
             AgentType.GENERIC, AgentType.HUMAN, AgentType.PLANNER,
-            AgentType.GROUP_CHAT_MANAGER
+            AgentType.GROUP_CHAT_MANAGER, AgentType.SOLUTION_GENERATOR
         ]
         
         for agent_type in expected_types:

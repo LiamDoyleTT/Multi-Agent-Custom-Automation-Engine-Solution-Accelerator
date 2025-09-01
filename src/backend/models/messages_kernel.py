@@ -40,14 +40,12 @@ class AgentType(str, Enum):
     """Enumeration of agent types."""
 
     HUMAN = "Human_Agent"
-    HR = "Hr_Agent"
-    MARKETING = "Marketing_Agent"
-    PROCUREMENT = "Procurement_Agent"
-    PRODUCT = "Product_Agent"
-    GENERIC = "Generic_Agent"
-    TECH_SUPPORT = "Tech_Support_Agent"
     GROUP_CHAT_MANAGER = "Group_Chat_Manager"
     PLANNER = "Planner_Agent"
+    GENERIC = "Generic_Agent"
+
+    # Add new council-specific agents
+    SOLUTION_GENERATOR = "Solution_Generator_Agent"
 
     # Add other agents as needed
 
